@@ -5,10 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uso Educativo de la Inteligencia Artificial - El Loco de la Mochila</title>
     <style>
-        /* */
-        /* ==========================================================================
-           VARIABLES Y CONFIGURACIÓN GLOBAL (PALETA PASTEL CLARA)
-           ========================================================================== */
         :root {
             --bg-light: #f8fafc; /* Fondo general suave */
             --bg-card: #ffffff; /* Fondo de tarjetas limpio */
@@ -69,10 +65,6 @@
             pointer-events: none;
         }
 
-        /* */
-        /* ==========================================================================
-           COMPONENTES REUTILIZABLES
-           ========================================================================== */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -142,7 +134,6 @@
             transform: translateY(-1px);
         }
 
-        /* Estilo general para iconos SVG */
         .icon {
             width: 24px;
             height: 24px;
@@ -153,10 +144,6 @@
             stroke-linejoin: round;
         }
 
-        /* */
-        /* ==========================================================================
-           HEADER / NAVEGACIÓN
-           ========================================================================== */
         header {
             padding: 1.25rem 0;
             border-bottom: 1px solid var(--border-color);
@@ -190,9 +177,6 @@
             -webkit-text-fill-color: transparent;
         }
 
-        /* ==========================================================================
-           1. HERO SECTION
-           ========================================================================== */
         .hero {
             padding: 6rem 0 5rem;
             position: relative;
@@ -269,10 +253,6 @@
             align-items: center;
         }
 
-        /* */
-        /* ==========================================================================
-           ESTILOS DEL CARRUSEL DE IMÁGENES (PORTADAS)
-           ========================================================================== */
         .carousel-container {
             width: 100%;
             height: 380px;
@@ -314,8 +294,8 @@
         .carousel-slide img {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Evita que el texto y composición de la portada se corten */
-            background-color: #0f172a; /* Fondo oscuro integrado para las portadas */
+            object-fit: contain;
+            background-color: #0f172a;
             border-radius: 18px;
         }
 
@@ -348,12 +328,9 @@
             box-shadow: 0 0 8px var(--primary);
         }
 
-        /* ==========================================================================
-           2. BENEFICIOS (OBJETIVOS)
-           ========================================================================== */
         .benefits {
             padding: 6rem 0;
-            background: #f1f5f9; /* Bloque de fondo alternativo muy suave */
+            background: #f1f5f9;
             border-top: 1px solid var(--border-color);
             border-bottom: 1px solid var(--border-color);
         }
@@ -391,7 +368,6 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Alternancia de color pastel en los iconos */
         .benefit-card:nth-child(even) .benefit-icon {
             background: var(--secondary-light);
             color: var(--secondary);
@@ -410,10 +386,6 @@
             line-height: 1.6;
         }
 
-        /* */
-        /* ==========================================================================
-           3. PROGRAMA DEL CURSO (ACORDEÓN INTERACTIVO)
-           ========================================================================== */
         .program {
             padding: 6rem 0;
         }
@@ -523,7 +495,6 @@
             background-color: var(--primary);
         }
 
-        /* Estilos de Acordeón Activo */
         .session-item.active {
             border-color: var(--primary);
             box-shadow: var(--shadow-md);
@@ -539,10 +510,6 @@
             max-height: 600px;
         }
 
-        /* */
-        /* ==========================================================================
-           4. PERFIL DEL DOCENTE IDEAL & METODOLOGÍA
-           ========================================================================== */
         .profile {
             padding: 6rem 0;
             background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.02) 50%, transparent);
@@ -625,9 +592,102 @@
             color: var(--text-muted);
         }
 
-        /* ==========================================================================
-           5. FOOTER
-           ========================================================================== */
+        .experiences-section {
+            margin-top: 4rem;
+            width: 100%;
+        }
+
+        .tabs-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .experience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .experience-item {
+            position: relative;
+            padding-left: 2rem;
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            box-shadow: 0 0 6px var(--secondary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         footer {
             border-top: 1px solid var(--border-color);
             padding: 4rem 0 3rem;
@@ -701,10 +761,6 @@
             border-bottom-style: solid;
         }
 
-        /* */
-        /* ==========================================================================
-           RESPONSIVE DESIGN (MEDIA QUERIES)
-           ========================================================================== */
         @media (max-width: 1024px) {
             .hero-title { font-size: 2.6rem; }
             .hero-grid { gap: 2.5rem; }
@@ -728,6 +784,17 @@
             .section-title { font-size: 1.8rem; }
             .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
             .carousel-container { height: 300px; }
+            .tabs-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .tab-btn {
+                border-radius: 8px;
+                text-align: center;
+            }
+            .tab-btn.active::after {
+                display: none;
+            }
         }
 
         @media (max-width: 480px) {
@@ -744,12 +811,9 @@
 </head>
 <body>
 
-    <!-- -->
-    <!-- CABECERA -->
     <header>
         <div class="container header-content">
             <a href="#" class="logo">
-                <!-- Icono de mochila en SVG -->
                 <svg class="icon" style="color: var(--primary);" viewBox="0 0 24 24">
                     <path d="M4 20V10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
                     <path d="M9 6V4a3 3 0 0 1 6 0v2"/>
@@ -760,8 +824,6 @@
         </div>
     </header>
 
-    <!-- -->
-    <!-- 1. HERO SECTION -->
     <section class="hero">
         <div class="container hero-grid">
             <div class="hero-info">
@@ -769,30 +831,26 @@
                 <h1 class="hero-title">Uso educativo de la inteligencia artificial: <span>integración en el día a día docente</span></h1>
                 
                 <div class="hero-speaker">
-                    <!-- Icono representativo de ponente -->
                     <svg class="icon" style="width: 18px; height: 18px; color: var(--primary);" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                     <span>Ponente: <strong>Juan Manuel López Esparrell</strong></span>
                 </div>
 
                 <p class="hero-desc">
-                    La irrupción de la inteligencia artificial (IA) está marcando un antes y un después en nuestra sociedad y el sector educativo no es una excepción. No es solo un paso más, es un salto gigantesco que redefine nuestra realidad educativa con una velocidad sin precedentes. Adquiere habilidades prácticas para optimizar tus tareas de forma segura, ética y con una visión crítica del futuro de la enseñanza.
+                    La irrupción de la inteligencia artificial (IA) está marcando un antes y un después en nuestra sociedad y el sector educativo no es una excepción. No es solo un paso más, es un salto gigantesco que redefine nuestra reality educativa con una velocidad sin precedentes. Adquiere habilidades prácticas para optimizar tus tareas de forma segura, ética y con una visión crítica del futuro de la enseñanza.
                 </p>
 
                 <div class="hero-ctas">
-                    <!-- Botón "Pedir Información" que genera borrador de email directamente -->
                     <a href="mailto:lopezesparrell@gmail.com?subject=Información sobre el Curso de IA Educativa&body=Hola Juan Manuel,%0D%0A%0D%0AMe gustaría recibir más información acerca de la formación 'Uso educativo de la inteligencia artificial: integración en el día a día docente'.%0D%0A%0D%0AUn saludo." class="btn btn-primary">Pedir Información</a>
                     <a href="#programa" class="btn btn-secondary">Ver Programa</a>
                 </div>
             </div>
 
             <div class="hero-visual">
-                <img src="Docente.png" alt="Docente e Inteligencia Artificial en el Aula" class="hero-image-main" style="width: 100%; max-width: 540px; height: auto; border-radius: 24px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); transition: var(--transition);">
+                <img src="imagenes/foto1.jpg" alt="Docente e Inteligencia Artificial en el Aula" class="hero-image-main" style="width: 100%; max-width: 540px; height: auto; border-radius: 24px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); transition: var(--transition);">
             </div>
         </div>
     </section>
 
-    <!-- -->
-    <!-- 2. BENEFICIOS (OBJETIVOS) -->
     <section class="benefits">
         <div class="container">
             <h2 class="section-title">Objetivos del Curso</h2>
@@ -834,8 +892,6 @@
         </div>
     </section>
 
-    <!-- -->
-    <!-- 3. PROGRAMA DEL CURSO -->
     <section class="program" id="programa">
         <div class="container">
             <h2 class="section-title">Programa del Curso</h2>
@@ -939,30 +995,28 @@
         </div>
     </section>
 
-    <!-- -->
-    <!-- 4. PERFIL DEL DOCENTE IDEAL -->
     <section class="profile">
         <div class="container">
             <div class="profile-grid">
                 
                 <div class="profile-image-container">
-                    <!-- Carrusel de imágenes dinámico con rotación automática (reemplaza al cuadro estático previo) -->
+                    <!-- Carrusel de fotos interactivo -->
                     <div class="carousel-container">
                         <div class="carousel-track">
                             <div class="carousel-slide active">
-                                <img src="Portada 1.jpg" alt="Introducción a la Inteligencia Artificial">
+                                <img src="imagenes/foto2.jpg" alt="Introducción a la Inteligencia Artificial">
                             </div>
                             <div class="carousel-slide">
-                                <img src="Portada 2.jpg" alt="IA para la generación de materiales para el aula">
+                                <img src="imagenes/foto3.jpg" alt="IA para la generación de materiales para el aula">
                             </div>
                             <div class="carousel-slide">
-                                <img src="Portada 3.jpg" alt="Uso ético y atención a la diversidad">
+                                <img src="imagenes/foto4.jpg" alt="Uso ético y atención a la diversidad">
                             </div>
                             <div class="carousel-slide">
-                                <img src="Portada 4.jpg" alt="Uso de la IA para tareas burocráticas">
+                                <img src="imagenes/foto5.jpg" alt="Uso de la IA para tareas burocráticas">
                             </div>
                             <div class="carousel-slide">
-                                <img src="Portada 5.jpg" alt="Creación de aplicaciones interactivas con IA">
+                                <img src="imagenes/foto6.jpg" alt="Creación de aplicaciones interactivas con IA">
                             </div>
                         </div>
                         <!-- Puntos de navegación manuales -->
@@ -1006,11 +1060,50 @@
                 </h4>
                 <p style="margin-top: 0.75rem; font-size: 1rem; color: var(--text-main);">Las cuatro sesiones apuestan por el rol activo del asistente: experimentarás, compartirás y trabajarás de forma práctica. Los materiales compartidos quedarán a tu disposición en formato digital. Recuerda asistir a clase con un dispositivo con conexión a internet.</p>
             </div>
+
+            <div class="experiences-section">
+                <h3 class="section-title" style="font-size: 1.8rem; margin-top: 4rem; margin-bottom: 2rem; text-align: left;">Experiencias previas</h3>
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" onclick="switchTab('25-26')">Curso 2025 / 2026</button>
+                        <button class="tab-btn" onclick="switchTab('24-25')">Curso 2024 / 2025</button>
+                    </div>
+
+                    <!-- Contenido Pestaña 1: Curso 25/26 -->
+                    <div id="tab-25-26" class="tab-content active">
+                        <ul class="experience-list">
+                            <li class="experience-item"><strong>Coordinación del grupo de trabajo</strong> «Integración de herramientas digitales en el trabajo en el aula» en el <strong>IES Francisco Giner de los Ríos</strong> de Motril (Granada).</li>
+                            <li class="experience-item"><strong>Participación en las jornadas finales del programa Comunica</strong> en Granada sobre uso de la IA para las líneas de actuación de dicho programa (oralidad, lectura y escritura creativa, comunicación audiovisual, radio escolar).</li>
+                            <li class="experience-item"><strong>Formaciones internivelares en varios CEPs</strong> sobre integración del uso de la inteligencia artificial en el trabajo docente. En concreto, en el CEP de Priego-Montilla (dos ediciones) y en el CEP de Úbeda.</li>
+                            <li class="experience-item"><strong>Formaciones dirigidas a claustros</strong> sobre el uso específico de la IA para una temática concreta:
+                                <ul style="list-style: circle; margin-left: 1.5rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted);">
+                                    <li>Sobre uso de la IA para la <strong>atención a la diversidad</strong> en el <strong>IES Ítaca</strong> de Tomares, Sevilla (con el CEP de Castilleja).</li>
+                                    <li>Sobre uso de la IA para la gestión del <strong>aprendizaje cooperativo</strong> (con el CEP de Motril).</li>
+                                    <li>Sobre uso de la IA para la generación de <strong>situaciones de aprendizaje para el aula del futuro</strong> en el <strong>IES Aguilar y Eslava</strong> de Cabra (con el CEP de Priego-Montilla).</li>
+                                    <li>Sobre uso de la IA para la <strong>comprensión lectora y la escritura creativa</strong> en la Red de bibliotecas escolares (con el CEP de Priego-Montilla).</li>
+                                    <li>Sobre uso de la IA para el trabajo de la <strong>radio escolar</strong> en la Red de radios escolares de Córdoba (con el CEP de Córdoba).</li>
+                                </ul>
+                            </li>
+                            <li class="experience-item"><strong>Formación sobre uso de la IA</strong> para el trabajo de las <strong>asesorías CEP</strong> (con el CEP de Antequera).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Contenido Pestaña 2: Curso 24/25 -->
+                    <div id="tab-24-25" class="tab-content">
+                        <ul class="experience-list">
+                            <li class="experience-item"><strong>Formaciones dirigidas a claustros</strong> sobre introducción al uso educativo de la inteligencia artificial. En concreto, en el <strong>IES Casiana</strong>, <strong>IES Medina Ahara</strong>, <strong>IES Santos Isasa</strong> (con el CEP de Córdoba).</li>
+                            <li class="experience-item"><strong>Formación internivelar</strong> sobre uso educativo de la <strong>IA en el ámbito lingüístico</strong> con el CEP de Córdoba.</li>
+                            <li class="experience-item"><strong>Formación sobre uso de la IA</strong> para el trabajo de la <strong>comprensión lectora y el razonamiento matemático</strong> en el aula con el CEP de Córdoba.</li>
+                            <li class="experience-item"><strong>Formación internivelar</strong> sobre el uso de la IA para el <strong>desarrollo de las competencias</strong> con el CEP de Motril.</li>
+                            <li class="experience-item"><strong>Formación sobre uso de la IA</strong> para la gestión del <strong>Bachillerato Internacional</strong> en el <strong>IES María Zambrano</strong>, en colaboración con el CEP de Vélez-Málaga.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <!-- -->
-    <!-- 5. FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-grid">
@@ -1029,7 +1122,6 @@
                     <ul>
                         <li><a href="#programa">Programa del Curso</a></li>
                         <li><a href="https://blogsaverroes.juntadeandalucia.es/ellocodelamochila/" target="_blank">Blog del Ponente</a></li>
-                        <!-- Enlace añadido: Ficha de la formación de Drive -->
                         <li><a href="https://drive.google.com/file/d/1RSL8OlSPpIS-k9dvAaMXbGAq1_Hn4e64/view?usp=share_link" target="_blank" style="color: var(--text-accent); font-weight: 700;">Ficha de la formación</a></li>
                     </ul>
                 </div>
@@ -1050,15 +1142,12 @@
         </div>
     </footer>
 
-    <!-- -->
-    <!-- SCRIPT DE INTERACCIÓN (ACORDEÓN Y CARRUSEL) -->
     <script>
         // Lógica de Acordeón de Sesiones
         function toggleAccordion(element) {
             const item = element.parentElement;
             const isActive = item.classList.contains('active');
             
-            // Cerrar todas las secciones abiertas primero para comportamiento exclusivo
             document.querySelectorAll('.session-item').forEach(otherItem => {
                 otherItem.classList.remove('active');
                 otherItem.querySelector('.session-content').style.maxHeight = null;
@@ -1071,7 +1160,7 @@
             }
         }
 
-        // Lógica del Carrusel de Fotos
+        // Lógica del Carrusel de Fotos (Rotación automática de 4 segundos)
         let slideIndex = 0;
         const slides = document.querySelectorAll('.carousel-slide');
         const dots = document.querySelectorAll('.carousel-dot');
@@ -1079,11 +1168,9 @@
         let slideInterval;
 
         function showSlide(index) {
-            // Eliminar clases activas actuales
             slides.forEach(slide => slide.classList.remove('active'));
             dots.forEach(dot => dot.classList.remove('active'));
 
-            // Aplicar nueva slide activa
             slides[index].classList.add('active');
             dots[index].classList.add('active');
             slideIndex = index;
@@ -1096,11 +1183,11 @@
 
         function jumpToSlide(index) {
             showSlide(index);
-            resetTimer(); // Reiniciar temporizador al pulsar manualmente
+            resetTimer();
         }
 
         function startTimer() {
-            slideInterval = setInterval(nextSlide, 4000); // Rotación cada 4 segundos
+            slideInterval = setInterval(nextSlide, 4000);
         }
 
         function resetTimer() {
@@ -1108,7 +1195,18 @@
             startTimer();
         }
 
-        // Inicializar el carrusel en la carga inicial de la página
+        // Lógica para cambiar de pestañas en "Experiencias previas"
+        function switchTab(year) {
+            // Desactivar botones anteriores
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            // Ocultar todos los contenidos de pestaña
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Activar botón actual y su correspondiente panel
+            event.currentTarget.classList.add('active');
+            document.getElementById(`tab-${year}`).classList.add('active');
+        }
+
         window.onload = function() {
             startTimer();
         };
